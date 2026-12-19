@@ -35,7 +35,7 @@ public class PlayerService {
     @Transactional
     public MeResponse me(OAuth2User principal) {
         User u = userService.current(principal);
-        return new MeResponse(u.getId(), u.getName(), u.getEmail(), u.getPictureUrl(), u.getPoints(),
+        return new MeResponse(u.getId(), u.getName(), u.getEmail(), u.getPictureUrl(), u.getRole(), u.getPoints(),
                 inventoryService.counts(u), diceService.status(u));
     }
 
