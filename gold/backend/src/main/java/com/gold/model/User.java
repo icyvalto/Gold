@@ -23,6 +23,14 @@ public class User {
     @Column(nullable = false)
     private long points;
 
+    /**
+     * PLAYER or ADMIN. The default in the database is PLAYER, so accounts that existed
+     * before roles were added become players automatically.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, columnDefinition = "varchar(10) not null default 'PLAYER'")
+    private Role role = Role.PLAYER;
+
     /** How many dice rolls were used in the current round of 5. */
     @Column(nullable = false)
     private int diceRollsUsed;
@@ -44,6 +52,9 @@ public class User {
     public void setPictureUrl(String pictureUrl) { this.pictureUrl = pictureUrl; }
     public long getPoints() { return points; }
     public void setPoints(long points) { this.points = points; }
+    public Role getRole() { return role == null ? Role.PLAYER : role; }
+    public void setRole(Role role) { this.role = role; }
+    public boolean isAdmin() { return getRole() == Role.ADMIN; }
     public int getDiceRollsUsed() { return diceRollsUsed; }
     public void setDiceRollsUsed(int diceRollsUsed) { this.diceRollsUsed = diceRollsUsed; }
     public Instant getDiceCooldownUntil() { return diceCooldownUntil; }
