@@ -12,4 +12,6 @@ public interface InventoryItemRepository extends JpaRepository<InventoryItem, Lo
     Optional<InventoryItem> findByUserAndType(User user, ItemType type);
 
     List<InventoryItem> findByUser(User user);
+
+    void deleteByUser(User user);
 }

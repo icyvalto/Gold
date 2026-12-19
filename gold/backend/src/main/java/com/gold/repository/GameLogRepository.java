@@ -8,4 +8,8 @@ import java.util.List;
 
 public interface GameLogRepository extends JpaRepository<GameLog, Long> {
     List<GameLog> findTop10ByUserOrderByCreatedAtDesc(User user);
+
+    long countByUser(User user);
+
+    void deleteByUser(User user);
 }
