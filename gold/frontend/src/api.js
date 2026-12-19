@@ -45,6 +45,23 @@ export const api = {
 
   openCase: (useFree) => request('POST', '/api/case/open', { useFree }),
   pickCard: (cardIndex, useFree) => request('POST', '/api/cards/pick', { cardIndex, useFree }),
+
+  // Admin Dashboard (the backend only allows these for ADMIN users)
+  adminStats: () => request('GET', '/api/admin/stats'),
+  adminUsers: () => request('GET', '/api/admin/users'),
+  adminSetRole: (id, role) => request('PUT', `/api/admin/users/${id}/role`, { role }),
+  adminSetPoints: (id, points) => request('PUT', `/api/admin/users/${id}/points`, { points }),
+  adminDeleteUser: (id) => request('DELETE', `/api/admin/users/${id}`),
+}
+
+// Messages for ?loginError=CODE, which the backend adds when a Google login fails.
+export const LOGIN_ERRORS = {
+  cancelled: 'Login was cancelled. Click "Sign in with Google" to try again.',
+  email_not_verified: "Your Google account's email isn't verified, so it can't be used to log in.",
+  missing_profile: "Google didn't send your account details. Please try again.",
+  config: "Login isn't set up correctly on the server (Google client ID or secret). Please tell the admin.",
+  server: 'The server could not save your account. Check that MySQL is running, then try again.',
+  failed: 'Login failed. Please try again, or use a Google account that has been added as a test user.',
 }
 
 export const RARITY_COLORS = {
