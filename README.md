@@ -46,7 +46,7 @@ database yourself: the app creates `gold_db` and all tables on the first run.
 
 ## 4. Put your keys in `secrets.properties`
 
-In `backend/src/main/resources/`, copy `secrets.properties.example` and name the copy
+In `gold/backend/src/main/resources/`, copy `secrets.properties.example` and name the copy
 `secrets.properties`. Fill in your MySQL password, Google Client ID/secret and Random.org key.
 
 Also set `app.admin-emails` to your own Gmail address so you become an **Admin**
@@ -59,13 +59,13 @@ Also set `app.admin-emails` to your own Gmail address so you become an **Admin**
 ## 5. Run it
 
 **Backend**
-1. Open the `backend` folder in IntelliJ. Wait for Maven to finish downloading (bottom bar).
+1. Open the `gold/backend` folder in VS Code or IntelliJ. Wait for Maven to finish downloading (bottom bar).
 2. Make sure MySQL is running.
 3. Run `GoldApplication.java` (green ▶ button). Look for `Tomcat started on port 8080`.
 
 **Frontend** (in a second terminal)
 ```bash
-cd frontend
+cd gold/frontend
 npm install
 npm run dev
 ```
@@ -137,13 +137,13 @@ Look at them in MySQL Workbench: `USE gold_db; SELECT * FROM users;`
 
 ### Project structure
 ```
-backend/src/main/java/com/gold/
+gold/backend/src/main/java/com/gold/
   config/      SecurityConfig (Google login), GameRules (all the numbers)
   model/       User, InventoryItem, GameLog + enums   ← database tables
   repository/  Spring Data interfaces                  ← SQL for free
   service/     RandomService (Random.org), DiceService, LootService, PlayerService
   web/         GameController (REST endpoints), ApiExceptionHandler
-frontend/src/
+gold/frontend/src/
   api.js       every call to the backend
   App.jsx      login check + navigation
   pages/       Login, Home, Dice, CaseOpening, Cards, Leaderboard
