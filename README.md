@@ -43,10 +43,14 @@ database yourself: the app creates `gold_db` and all tables on the first run.
 1. Sign up at <https://api.random.org/> and create a free **Developer** API key.
 2. Copy the key. (Free keys have a daily limit. If it runs out or the key is missing,
    the backend automatically uses Java's `SecureRandom`, and the game page tells you which source was used.)
+3. To save the daily limit (1,000 requests, 250,000 bits), the backend fetches numbers in batches of 100
+   (`randomorg.batch-size` in `application.properties`) and keeps them in a cache, so most rolls don't call
+   Random.org at all. The backend console logs each fetch with the requests and bits left for the day.
+4. The key can also come from a `RANDOM_ORG_API_KEY` environment variable instead of `secrets.properties`.
 
 ## 4. Put your keys in `secrets.properties`
 
-In `backend/src/main/resources/`, copy `secrets.properties.example` and name the copy
+In `gold/backend/src/main/resources/`, copy `secrets.properties.example` and name the copy
 `secrets.properties`. Fill in your MySQL password, Google Client ID/secret and Random.org key.
 
 Also set `app.admin-emails` to your own Gmail address so you become an **Admin**
@@ -59,13 +63,13 @@ Also set `app.admin-emails` to your own Gmail address so you become an **Admin**
 ## 5. Run it
 
 **Backend**
-1. Open the `backend` folder in IntelliJ. Wait for Maven to finish downloading (bottom bar).
+1. Open the `gold/backend` folder in VS Code or IntelliJ. Wait for Maven to finish downloading (bottom bar).
 2. Make sure MySQL is running.
 3. Run `GoldApplication.java` (green ▶ button). Look for `Tomcat started on port 8080`.
 
 **Frontend** (in a second terminal)
 ```bash
-cd frontend
+cd gold/frontend
 npm install
 npm run dev
 ```
@@ -137,13 +141,13 @@ Look at them in MySQL Workbench: `USE gold_db; SELECT * FROM users;`
 
 ### Project structure
 ```
-backend/src/main/java/com/gold/
+gold/backend/src/main/java/com/gold/
   config/      SecurityConfig (Google login), GameRules (all the numbers)
   model/       User, InventoryItem, GameLog + enums   ← database tables
   repository/  Spring Data interfaces                  ← SQL for free
   service/     RandomService (Random.org), DiceService, LootService, PlayerService
   web/         GameController (REST endpoints), ApiExceptionHandler
-frontend/src/
+gold/frontend/src/
   api.js       every call to the backend
   App.jsx      login check + navigation
   pages/       Login, Home, Dice, CaseOpening, Cards, Leaderboard
