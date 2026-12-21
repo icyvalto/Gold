@@ -49,6 +49,9 @@ database yourself: the app creates `gold_db` and all tables on the first run.
 In `backend/src/main/resources/`, copy `secrets.properties.example` and name the copy
 `secrets.properties`. Fill in your MySQL password, Google Client ID/secret and Random.org key.
 
+Also set `app.admin-emails` to your own Gmail address so you become an **Admin**
+(several emails can be separated with commas). Everyone else who logs in is a **Player**.
+
 > `secrets.properties` is in `.gitignore`. Never upload your keys to GitHub.
 
 ---
@@ -90,10 +93,24 @@ are worth the same on average, so no range is "the best", it's just safe vs. ris
 All randomness, costs and cooldowns are checked in **Spring Boot**, never in React, so players
 can't cheat by editing the frontend.
 
+### User roles
+
+| Role | How you get it | What you can do |
+|---|---|---|
+| **Player** | Default for every new account (first Google login) | Play Dice Roll, Case Opening and Pick 5 Cards, see Home and the Leaderboard |
+| **Admin** | Your email is in `app.admin-emails`, or another admin promotes you | Everything a Player can, plus the **Admin Dashboard**: view all users, change roles and points, delete users |
+
+- After login, admins land on the Admin Dashboard (`/admin`) and players on Home (`/`).
+- The "Admin Dashboard" menu link is only shown to admins. A player who opens `/admin` sees "Access denied".
+- The backend enforces this too: `/api/admin/**` returns **403** for players and **401** when logged out.
+- Admins can't remove their own admin role or delete themselves.
+- A failed Google login (cancelled, unverified email, wrong keys, database down) sends you back to the
+  login page with a red error message.
+
 ### Database tables (created automatically by Hibernate)
 | Table | Columns |
 |---|---|
-| `users` | id, google_id, email, name, picture_url, points, dice_rolls_used, dice_cooldown_until, created_at |
+| `users` | id, google_id, email, name, picture_url, **role** (PLAYER / ADMIN), points, dice_rolls_used, dice_cooldown_until, created_at |
 | `inventory_items` | id, user_id → users, type (DICE_RESET / FREE_CASE / FREE_CARD), quantity |
 | `game_logs` | id, user_id → users, game, rarity, points_won, detail, created_at |
 
@@ -112,6 +129,11 @@ Look at them in MySQL Workbench: `USE gold_db; SELECT * FROM users;`
 | POST | `/api/case/open` | `{ "useFree": false }` |
 | POST | `/api/cards/pick` | `{ "cardIndex": 0, "useFree": false }` |
 | POST | `/api/logout` | Logs out |
+| GET | `/api/admin/stats` | **Admin.** User, game and point totals |
+| GET | `/api/admin/users` | **Admin.** All users |
+| PUT | `/api/admin/users/{id}/role` | **Admin.** `{ "role": "ADMIN" }` or `PLAYER` |
+| PUT | `/api/admin/users/{id}/points` | **Admin.** `{ "points": 5000 }` |
+| DELETE | `/api/admin/users/{id}` | **Admin.** Deletes the user, their items and history |
 
 ### Project structure
 ```
