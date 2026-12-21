@@ -43,6 +43,10 @@ database yourself: the app creates `gold_db` and all tables on the first run.
 1. Sign up at <https://api.random.org/> and create a free **Developer** API key.
 2. Copy the key. (Free keys have a daily limit. If it runs out or the key is missing,
    the backend automatically uses Java's `SecureRandom`, and the game page tells you which source was used.)
+3. To save the daily limit (1,000 requests, 250,000 bits), the backend fetches numbers in batches of 100
+   (`randomorg.batch-size` in `application.properties`) and keeps them in a cache, so most rolls don't call
+   Random.org at all. The backend console logs each fetch with the requests and bits left for the day.
+4. The key can also come from a `RANDOM_ORG_API_KEY` environment variable instead of `secrets.properties`.
 
 ## 4. Put your keys in `secrets.properties`
 
